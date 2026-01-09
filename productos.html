@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Productos | Tienda de King</title>
+
+<!-- Estilos base y fuentes -->
+<link rel="stylesheet" href="estilos.css" />
+<link rel="stylesheet" href="fuentes.css" />
+<link rel="stylesheet" href="productos.css" />
+
+<!-- Favicon (renombra tu archivo a 'favicon.png' para evitar problemas con espacios) -->
+<link rel="icon" href="imagenes/ChatGPT Image 22 jul 2025, 11_49_40 p.m..png" type="image/x-icon" />
+
+<!-- Utilitarias mínimas y vista lista (no colisionan con tu CSS externo) -->
+<style>
+/* Utilitaria de accesibilidad */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0; border: 0;
+    clip: rect(0 0 0 0); clip-path: inset(50%);
+    overflow: hidden; white-space: nowrap;
+}
+/* Vista lista opcional para el toggle */
+.catalog.catalog--list .product-grid { grid-template-columns: 1fr; }
+.catalog.catalog--list .product-card { display: grid; grid-template-columns: 160px 1fr; }
+.catalog.catalog--list .product-card__media { aspect-ratio: auto; height: 120px; }
+.catalog.catalog--list .product-card__media img { height: 100%; object-fit: cover; }
+</style>
+</head>
+<body>
+<!-- Header igual al index -->
+<header>
+<div class="logo"><a href="index.html" style="color:inherit; text-decoration:none;">Tienda de King</a></div>
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html" aria-current="page">Productos</a>
+    <a href="contactos.html">Contacto</a>
+</nav>
+<div class="search-container">
+    <input type="text" placeholder="Buscar productos" aria-label="Buscar" />
+</div>
+</header>
+
+<!-- Apartado de compras  -->
+<section class="hero">
+<h1>PRODUCTOS</h1>
+<p>Busca tu Producto aqui, buena suerte.</p>
+</section>
+
+<div class="layout">
+<!-- FILTROS -->
+<aside class="filters" aria-labelledby="filtros-titulo">
+    <h2 id="filtros-titulo">Filtros</h2>
+
+    <form class="filters__form" aria-describedby="filtros-ayuda">
+    <p id="filtros-ayuda" class="visually-hidden">Selecciona opciones para filtrar el catálogo.</p>
+
+    <fieldset class="filters__group">
+        <legend>Producto</legend>
+        <ul class="filters__list">
+        <li><input type="checkbox" id="cat-smartphone" value="smartphone"><label for="cat-smartphone">Smartphone</label></li>
+        <li><input type="checkbox" id="cat-laptop" value="laptop"><label for="cat-laptop">Laptop</label></li>
+        <li><input type="checkbox" id="cat-tablet" value="tablet"><label for="cat-tablet">Tablet</label></li>
+        <li><input type="checkbox" id="cat-watch" value="watch"><label for="cat-watch">Apple Watch</label></li>
+        </ul>
+    </fieldset>
+
+    <fieldset class="filters__group">
+        <legend>Precio (S/)</legend>
+        <div class="filters__row">
+        <label for="precio-min">Mín.</label>
+        <input id="precio-min" type="number" inputmode="decimal" placeholder="0" min="0" />
+        </div>
+        <div class="filters__row">
+        <label for="precio-max">Máx.</label>
+        <input id="precio-max" type="number" inputmode="decimal" placeholder="1000" min="0" />
+        </div>
+    </fieldset>
+
+    <fieldset class="filters__group">
+        <legend>Marca</legend>
+        <select id="marca" name="marca">
+        <option value="">Todas</option>
+        <option value="apple">Apple</option>
+        <option value="xiaomi">Xiaomi</option>
+        <option value="samsung">Samsung</option>
+        <option value="motorola">Motorola</option>
+        </select>
+    </fieldset>
+
+    <fieldset class="filters__group">
+        <legend>Etiquetas</legend>
+        <ul class="filters__tags">
+        <li><input type="checkbox" id="tag-nuevo" value="nuevo"><label for="tag-nuevo">Nuevo</label></li>
+        <li><input type="checkbox" id="tag-oferta" value="oferta"><label for="tag-oferta">Oferta</label></li>
+        <li><input type="checkbox" id="tag-envio" value="envio-gratis"><label for="tag-envio">Envío gratis</label></li>
+        <li><input type="checkbox" id="tag-premium" value="premium"><label for="tag-premium">Premium</label></li>
+        </ul>
+    </fieldset>
+
+    <div class="filters__actions">
+        <button type="submit" class="btn">Aplicar filtros</button>
+        <button type="reset" class="btn btn--ghost">Limpiar</button>
+    </div>
+    </form>
+</aside>
+
+<!-- MAIN: PRODUCTOS -->
+<main id="contenido" class="catalog" role="main">
+    <section class="toolbar" aria-label="Opciones de catálogo">
+    <div class="toolbar__left">
+        <p class="results-info"><strong>12</strong> productos</p>
+    </div>
+    <div class="toolbar__right">
+        <label for="ordenar">Ordenar por</label>
+        <select id="ordenar" name="orden">
+        <option value="relevancia">Relevancia</option>
+        <option value="precio-asc">Precio: de menor a mayor</option>
+        <option value="precio-desc">Precio: de mayor a menor</option>
+        <option value="novedades">Novedades</option>
+        <option value="mejor-valorados">Mejor valorados</option>
+        </select>
+        <div class="view-toggles" role="group" aria-label="Vista">
+        <button type="button" class="view-toggles__btn" aria-pressed="true">Cuadrícula</button>
+        <button type="button" class="view-toggles__btn" aria-pressed="false">Lista</button>
+        </div>
+    </div>
+    </section>
+
+    <section class="product-grid" aria-label="Listado de productos">
+    <!-- PRODUCTO 1 -->
+    <article class="product-card" data-category="electronica" data-marca="xiaomi" data-price="1899.90" itemscope itemtype="https://schema.org/Product">
+        <figure class="product-card__media">
+        <img src="imagenes/xiaomi-14t.webp"
+                alt="Xiaomi 14T, 12 GB de RAM"
+                width="900" height="600"
+                loading="lazy" decoding="async" />
+        <figcaption class="badge">Celular</figcaption>
+        </figure>
+        <div class="product-card__body">
+        <h3 class="product-card__title" itemprop="name">
+            <a href="#" class="product-card__link" itemprop="url">Xiaomi 14T de 12 GB de RAM</a>
+        </h3>
+        <p class="product-card__brand" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+            <span itemprop="name">Xiaomi</span>
+        </p>
+        <div class="product-card__price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+            <meta itemprop="priceCurrency" content="PEN" />
+            <span class="price" itemprop="price">1899.90</span>
+            <span class="currency">S/</span>
+        </div>
+        <p class="product-card__rating" aria-label="4.5 de 5">★★★★★ <span class="rating__count">4.5</span></p>
+        <ul class="product-card__tags">
+            <li class="tag">Nuevo</li>
+            <li class="tag">Envío gratis</li>
+        </ul>
+        <a href="#" class="product-card__cta">Ver detalles</a>
+        </div>
+    </article>
+
+    <!-- PRODUCTO 2 -->
+    <article class="product-card" data-category="electronica" data-marca="apple" data-price="2999.90" itemscope itemtype="https://schema.org/Product">
+        <figure class="product-card__media">
+        <img src="imagenes/6540-apple-iphone-15-pro-max-256gb-titanio-natural-libre-opiniones.webp"
+                alt="Apple iPhone 15 Pro Max, 256 GB"
+                width="900" height="600"
+                loading="lazy" decoding="async" />
+        <figcaption class="badge">Celular</figcaption>
+        </figure>
+        <div class="product-card__body">
+        <h3 class="product-card__title" itemprop="name">
+            <a href="#" class="product-card__link" itemprop="url">iPhone 15 Pro Max de 256 GB</a>
+        </h3>
+        <p class="product-card__brand" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+            <span itemprop="name">Apple</span>
+        </p>
+        <div class="product-card__price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+            <meta itemprop="priceCurrency" content="PEN" />
+            <span class="price" itemprop="price">2999.90</span>
+            <span class="currency">S/</span>
+        </div>
+        <p class="product-card__rating" aria-label="4.8 de 5">★★★★★ <span class="rating__count">4.8</span></p>
+        <ul class="product-card__tags">
+            <li class="tag">Nuevo</li>
+            <li class="tag">Envío gratis</li>
+        </ul>
+        <a href="#" class="product-card__cta">Ver detalles</a>
+        </div>
+    </article>
+
+    <!-- PRODUCTO 3 -->
+    <article class="product-card" data-category="electronica" data-marca="samsung" data-price="5449.90" itemscope itemtype="https://schema.org/Product">
+        <figure class="product-card__media">
+        <img src="imagenes/D_Q_NP_2X_952808-MLA83099449904_032025-V.webp"
+                alt="Samsung Galaxy S23 Ultra, 512 GB"
+                width="900" height="600"
+                loading="lazy" decoding="async" />
+        <figcaption class="badge">Celular</figcaption>
+        </figure>
+        <div class="product-card__body">
+        <h3 class="product-card__title" itemprop="name">
+            <a href="#" class="product-card__link" itemprop="url">Samsung Galaxy S23 Ultra de 512 GB</a>
+        </h3>
+        <p class="product-card__brand" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+            <span itemprop="name">Samsung</span>
+        </p>
+        <div class="product-card__price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+            <meta itemprop="priceCurrency" content="PEN" />
+            <span class="price" itemprop="price">5449.90</span>
+            <span class="currency">S/</span>
+        </div>
+        <p class="product-card__rating" aria-label="4.7 de 5">★★★★★ <span class="rating__count">4.7</span></p>
+        <ul class="product-card__tags">
+            <li class="tag">Nuevo</li>
+            <li class="tag">Envío gratis</li>
+        </ul>
+        <a href="#" class="product-card__cta">Ver detalles</a>
+        </div>
+    </article>
+    </section>
+
+    <nav class="pagination" aria-label="Paginación">
+    <a href="#" class="pagination__prev" aria-label="Página anterior">« Anterior</a>
+    <ol class="pagination__list">
+        <li><a href="#" aria-current="page">1</a></li>
+        <li><a href="#">2</a></li>
+        <li><a href="#">3</a></li>
+    </ol>
+    <a href="#" class="pagination__next" aria-label="Página siguiente">Siguiente »</a>
+    </nav>
+</main>
+</div>
+
+<footer>
+&copy; 2025 TiendaElectro. Todos los derechos reservados.
+</footer>
+
+<!-- JS: Toggle de vista y prevención de submit en filtros -->
+<script>
+(function () {
+    const catalog = document.querySelector('.catalog');
+    const buttons = document.querySelectorAll('.view-toggles__btn');
+    if (catalog && buttons.length === 2) {
+    function setPressed(target) {
+        buttons.forEach(b => b.setAttribute('aria-pressed', b === target ? 'true' : 'false'));
+    }
+    buttons[0].addEventListener('click', () => { catalog.classList.remove('catalog--list'); setPressed(buttons[0]); });
+    buttons[1].addEventListener('click', () => { catalog.classList.add('catalog--list'); setPressed(buttons[1]); });
+    }
+    const form = document.querySelector('.filters__form');
+    if (form) form.addEventListener('submit', (e) => e.preventDefault());
+})();
+</script>
+</body>
+</html>

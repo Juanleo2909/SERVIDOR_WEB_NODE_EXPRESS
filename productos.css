@@ -1,0 +1,383 @@
+/* =========================================================
+TEMA BASE (colores y tipografías)
+========================================================= */
+:root {
+--main-bg: #0f172a;
+--secondary-bg: #1e293b;
+--card-bg: #334155;
+--accent: #3b82f6;
+--text-color: #f1f5f9;
+--hover-accent: #60a5fa;
+--muted: #94a3b8;
+--border: #475569;
+--ok: #22c55e;
+--warn: #f59e0b;
+--danger: #ef4444;
+--font: 'Segoe UI', sans-serif;
+}
+
+/* =========================================================
+RESET BÁSICO
+========================================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+font-family: var(--font);
+background: var(--main-bg);
+color: var(--text-color);
+line-height: 1.6;
+}
+ul { list-style: none; padding-left: 0; }
+
+/* =========================================================
+                            encabezado 
+========================================================= */
+.hero {
+text-align: center;
+padding: 3rem 1.5rem;
+background: linear-gradient(to right, var(--secondary-bg), var(--main-bg));
+position: relative;
+}
+/* círculo decorativo 👑 */
+.hero::after {
+content: '👑';
+position: absolute;
+top: 10%;
+left: 50%;
+width: 220px;
+height: 220px;
+background: rgba(59,130,246,0.1);
+border-radius: 50%;
+transform: translateX(-50%);
+display: block; /* fix para respetar width/height */
+}
+.hero h1 { position: relative; z-index: 1; }
+.hero p  { position: relative; z-index: 1; color: var(--muted); }
+
+/* =========================================================
+                        filtros + main catálogo
+========================================================= */
+.layout {
+display: grid;
+grid-template-columns: 280px 1fr;
+gap: 1.25rem;
+max-width: 1200px;
+margin: 1.25rem auto;
+padding: 0 1rem;
+}
+/* Responsive: en pantallas pequeñas el aside se apila */
+@media (max-width: 900px) {
+.layout { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+FILTROS LATERALES
+========================================================= */
+.filters {
+background: var(--secondary-bg);
+border: 1px solid var(--border);
+border-radius: .75rem;
+padding: 1rem;
+position: sticky;
+top: 1rem;
+height: fit-content;
+}
+.filters h2 {
+font-size: 1.1rem;
+margin-bottom: .5rem;
+color: var(--hover-accent);
+}
+.filters__group {
+border: 1px solid var(--border);
+border-radius: .5rem;
+padding: .75rem;
+background: rgba(255,255,255,0.02);
+margin-top: .75rem;
+}
+.filters__group legend { padding: 0 .25rem; color: var(--muted); }
+.filters__list, .filters__tags {
+display: grid;
+gap: .5rem;
+margin-top: .5rem;
+}
+.filters__row {
+display: grid;
+grid-template-columns: 1fr 2fr;
+gap: .5rem;
+align-items: center;
+margin-top: .5rem;
+}
+.filters input[type="number"],
+.filters select {
+width: 100%;
+padding: .5rem .6rem;
+background: var(--card-bg);
+color: var(--text-color);
+border: 1px solid var(--border);
+border-radius: .5rem;
+}
+.filters input[type="checkbox"] { accent-color: var(--accent); }
+
+/* botones de filtros */
+.filters__actions {
+display: flex;
+gap: .5rem;
+margin-top: .75rem;
+}
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: .4rem;
+padding: .6rem .9rem;
+border-radius: .5rem;
+border: 1px solid var(--accent);
+background: var(--accent);
+color: #fff;
+cursor: pointer;
+transition: background .2s, border-color .2s;
+}
+.btn:hover { background: var(--hover-accent); border-color: var(--hover-accent); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.btn--ghost {
+background: transparent;
+color: var(--text-color);
+border-color: var(--border);
+}
+.btn--ghost:hover { border-color: var(--hover-accent); color: var(--hover-accent); }
+
+/* =========================================================
+CATÁLOGO DE PRODUCTOS
+========================================================= */
+.catalog { display: grid; gap: 1rem; }
+
+/* Barra superior con ordenación y vista */
+.toolbar {
+background: var(--secondary-bg);
+border: 1px solid var(--border);
+border-radius: .75rem;
+padding: .75rem 1rem;
+display: grid;
+grid-template-columns: 1fr auto;
+align-items: center;
+gap: 1rem;
+}
+.results-info { color: var(--muted); }
+.toolbar__right { display: flex; align-items: center; gap: .75rem; }
+#ordenar {
+padding: .5rem .6rem;
+background: var(--card-bg);
+color: var(--text-color);
+border: 1px solid var(--border);
+border-radius: .5rem;
+}
+.view-toggles__btn {
+padding: .5rem .7rem;
+background: var(--card-bg);
+border: 1px solid var(--border);
+color: var(--text-color);
+border-radius: .5rem;
+cursor: pointer;
+}
+.view-toggles__btn[aria-pressed="true"] {
+border-color: var(--accent);
+box-shadow: 0 0 0 2px rgba(59,130,246,.25);
+}
+
+/* =========================================================
+GRID DE PRODUCTOS (versión fluida recomendada)
+========================================================= */
+.product-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+/* evita spans fijos */
+.product-grid > .product-card { grid-column: auto; }
+
+/* =========================================================
+TARJETAS DE PRODUCTO
+========================================================= */
+.product-card {
+background: var(--card-bg);
+border: 1px solid var(--border);
+border-radius: .9rem;
+overflow: hidden;
+display: grid;
+grid-template-rows: auto 1fr;
+transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+position: relative;
+}
+.product-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 10px 24px rgba(0,0,0,.25);
+border-color: var(--accent);
+}
+.product-card__media {
+position: relative;
+aspect-ratio: 3/2;
+background: #0b1220;
+}
+.product-card__media img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center;
+}
+/* etiqueta de categoría */
+.badge {
+position: absolute;
+left: .75rem;
+top: .75rem;
+background: rgba(59,130,246,.15);
+border: 1px solid var(--accent);
+color: var(--hover-accent);
+padding: .15rem .5rem;
+font-size: .75rem;
+border-radius: .375rem;
+backdrop-filter: blur(4px);
+}
+
+.product-card__body { padding: .9rem; display: grid; gap: .5rem; }
+.product-card__title a { color: #fff; font-weight: 600; }
+.product-card__title a:hover { color: var(--hover-accent); }
+.product-card__brand { color: var(--muted); font-size: .9rem; }
+
+.product-card__price {
+display: flex;
+align-items: baseline;
+gap: .35rem;
+font-weight: 700;
+}
+.product-card__price .currency { order: -1; color: var(--muted); }
+.product-card__price .price { color: #fff; }
+
+.product-card__rating { color: #ffd166; font-size: .95rem; }
+
+.product-card__tags {
+display: flex;
+flex-wrap: wrap;
+gap: .4rem;
+}
+.product-card__tags .tag {
+font-size: .75rem;
+background: rgba(241,245,249,.06);
+border: 1px solid var(--border);
+color: var(--text-color);
+padding: .15rem .5rem;
+border-radius: 1rem;
+}
+.tag--ok { border-color: var(--ok); color: var(--ok); }
+.tag--warn { border-color: var(--warn); color: var(--warn); }
+
+.product-card__cta {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+border: 1px solid var(--accent);
+color: #fff;
+padding: .5rem .75rem;
+border-radius: .5rem;
+background: transparent;
+transition: background .2s, border-color .2s;
+width: fit-content;
+}
+.product-card__cta:hover { background: var(--accent); border-color: var(--hover-accent); }
+
+/* =========================================================
+PAGINACIÓN
+========================================================= */
+.pagination {
+display: flex;
+justify-content: center;
+gap: .75rem;
+margin-top: 1rem;
+}
+.pagination__prev, .pagination__next {
+padding: .45rem .7rem;
+border: 1px solid var(--border);
+background: var(--secondary-bg);
+border-radius: .5rem;
+color: var(--text-color);
+}
+.pagination__prev:hover, .pagination__next:hover {
+border-color: var(--hover-accent);
+color: var(--hover-accent);
+}
+.pagination__list {
+display: flex;
+gap: .4rem;
+}
+.pagination__list a {
+min-width: 2rem;
+text-align: center;
+padding: .4rem .55rem;
+border-radius: .45rem;
+border: 1px solid var(--border);
+background: var(--secondary-bg);
+color: var(--text-color);
+}
+.pagination__list a[aria-current="page"] {
+border-color: var(--accent);
+background: var(--accent);
+color: #fff;
+}
+
+/* =========================================================
+FOOTER
+========================================================= */
+footer {
+background: var(--secondary-bg);
+border-top: 1px solid var(--border);
+text-align: center;
+padding: 1rem;
+margin-top: 1rem;
+color: var(--muted);
+}
+
+/* =========================================================
+ACCESIBILIDAD FOCUS
+========================================================= */
+a, button, select, input { outline-offset: 2px; }
+a:focus-visible, button:focus-visible,
+select:focus-visible, input:focus-visible {
+outline: 2px solid var(--accent);
+box-shadow: 0 0 0 2px rgba(59,130,246,.25);
+}
+
+/* =========================================================
+MEJORAS RESPONSIVE PARA CELULARES PEQUEÑOS (≤ 360px)
+========================================================= */
+@media (max-width: 360px) {
+  html { font-size: 15px; }
+  .hero { padding: 2rem 1rem; }
+  .hero::after { width: 160px; height: 160px; }
+  .toolbar {
+    grid-template-columns: 1fr;
+    gap: .6rem;
+    padding: .6rem .75rem;
+  }
+  .toolbar__right { flex-wrap: wrap; gap: .5rem; }
+  #ordenar { width: 100%; }
+  .product-grid { grid-template-columns: 1fr; gap: .75rem; }
+  .product-card__body { padding: .75rem; }
+  .product-card__title a { font-size: 1rem; }
+  .product-card__brand { font-size: .85rem; }
+  .product-card__rating { font-size: .9rem; }
+  .pagination { gap: .5rem; flex-wrap: wrap; }
+  .pagination__list { gap: .3rem; flex-wrap: wrap; }
+  .pagination__list a { min-width: 1.9rem; padding: .35rem .5rem; }
+}
+
+/* 2 columnas cuando la pantalla ya supera ~400–480px */
+@media (min-width: 480px) and (max-width: 767px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Parche opcional para iPhone 12 Pro (~390px) */
+@media (max-width: 420px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .layout { padding: 0 .5rem; }
+}
+

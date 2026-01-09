@@ -1,0 +1,24 @@
+{
+  "name": "tienda-de-king",
+  "version": "1.0.0",
+  "description": "Sitio web estático sobre una Tienda de Electrodomesticos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+  "Tienda",
+  "Electrodomesticos",
+  "tecnologia"
+],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

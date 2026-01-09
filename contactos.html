@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contacto | Tienda de King</title>
+
+<!-- Estilos base y fuentes -->
+<link rel="stylesheet" href="estilos.css" />
+<link rel="stylesheet" href="fuentes.css" />
+<!-- Estilos específicos de la página de contacto -->
+<link rel="stylesheet" href="contactos.css" />
+<link rel="icon" href="imagenes/ChatGPT Image 22 jul 2025, 11_49_40 p.m..png" type="image/x-icon" />
+</head>
+<body>
+<!-- Header igual al index.html -->
+<header>
+<div class="logo">Tienda de King</div>
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="contactos.html">Contacto</a>
+</nav>
+<div class="search-container">
+    <input type="text" placeholder="Buscar productos" aria-label="Buscar" />
+</div>
+</header>
+
+<main>
+<section class="hero">
+    <h1>¡Hablemos! 👋</h1>
+    <p>Escríbenos para consultas, cotizaciones o soporte. Te responderemos lo antes posible.</p>
+</section>
+
+<section class="contact-grid">
+    <!-- Formulario -->
+    <article class="card contact-form" aria-labelledby="titulo-form">
+    <h2 id="titulo-form">Envíanos un mensaje</h2>
+
+    <form action="#" method="post" class="form" autocomplete="on" novalidate>
+        <div class="form__row">
+        <div class="form__field">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre y apellido" required />
+        </div>
+        <div class="form__field">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" placeholder="tunombre@correo.com" required />
+        </div>
+        </div>
+
+        <div class="form__row">
+        <div class="form__field">
+            <label for="telefono">Celular (opcional)</label>
+            <input id="telefono" name="telefono" type="tel" inputmode="tel" placeholder="+51 9XX XXX XXX" />
+        </div>
+        <div class="form__field">
+            <label for="asunto">Asunto</label>
+            <select id="asunto" name="asunto" required>
+            <option value="">Selecciona una opción</option>
+            <option value="consulta">Consulta general</option>
+            <option value="cotizacion">Cotización</option>
+            <option value="soporte">Soporte técnico</option>
+            <option value="postventa">Postventa</option>
+            </select>
+        </div>
+        </div>
+
+        <div class="form__field">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="6" placeholder="Cuéntanos en qué podemos ayudarte" required></textarea>
+        </div>
+
+        <div class="form__actions">
+        <button type="submit" class="btn-primary">Enviar</button>
+        <button type="reset" class="btn-ghost">Borrar</button>
+        </div>
+    </form>
+
+    <p class="legal">Al enviar este formulario aceptas nuestra política de privacidad.</p>
+    </article>
+
+    <!-- Información de contacto -->
+    <aside class="card contact-info" aria-labelledby="titulo-info">
+    <h2 id="titulo-info">Información</h2>
+    <ul class="contact-list">
+        <li><strong>Correo:</strong> <a href="mailto:ventas@tiendaking.pe">ventas@tiendaking.pe</a></li>
+        <li><strong>Teléfono:</strong> <a href="tel:+51999999999">+51 999 999 999</a></li>
+        <li><strong>WhatsApp:</strong> <a href="https://wa.me/51999999999" target="_blank" rel="noopener">Chatear ahora</a></li>
+        <li><strong>Horario:</strong> Lun–Sáb 9:00–19:00</li>
+        <li><strong>Dirección:</strong> Av.Lima, Lima, Perú</li>
+    </ul>
+
+    <div class="mapa">
+        <!-- Reemplaza el src con tu mapa real si deseas -->
+        <iframe
+        title="Ubicación Tienda de King"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-77.055%2C-12.08%2C-77.03%2C-12.04&layer=mapnik"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+
+    <div class="badges">
+        <span class="badge ok">Garantía</span>
+        <span class="badge warn">Soporte</span>
+        <span class="badge accent">Seguridad</span>
+    </div>
+    </aside>
+</section>
+
+<!-- FAQ breve -->
+<section class="faq wrap">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+    <summary>¿Cuánto tarda la entrega?</summary>
+    <p>En Lima 24–48h. Provincias 2–5 días hábiles.</p>
+    </details>
+    <details>
+    <summary>¿Emiten factura?</summary>
+    <p>Sí, emitimos boleta y factura electrónica.</p>
+    </details>
+    <details>
+    <summary>¿Puedo cambiar o devolver?</summary>
+    <p>Tienes 7 días calendario para cambios y devoluciones si el producto está en perfecto estado.</p>
+    </details>
+</section>
+</main>
+
+<footer>
+&copy; 2025 TiendaElectro. Todos los derechos reservados.
+</footer>
+</body>
+</html>

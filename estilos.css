@@ -1,0 +1,231 @@
+/* =========================================================
+VARIABLES DE COLOR Y TIPOGRAFÍA
+========================================================= */
+:root {
+--main-bg: #0f172a;
+--secondary-bg: #1e293b;
+--card-bg: #334155;
+--accent: #3b82f6;
+--text-color: #f1f5f9;
+--hover-accent: #60a5fa;
+--font: 'Segoe UI', sans-serif;
+}
+
+/* =========================================================
+RESET Y CONFIGURACIÓN BASE
+========================================================= */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: var(--font);
+background-color: var(--main-bg);
+color: var(--text-color);
+line-height: 1.6;
+}
+
+/* =========================================================
+HEADER (barra superior, logo, navegación y buscador)
+========================================================= */
+header {
+background-color: var(--secondary-bg);
+padding: 1rem 2rem;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: relative;
+z-index: 10;
+font-family: 'Roboto', sans-serif;
+}
+
+/* Logo */
+.logo {
+font-size: 1.5rem;
+color: var(--accent);
+position: relative;
+}
+/* Ícono decorativo 👑 */
+.logo::before {
+content: '👑';
+margin-right: 0.5rem;
+}
+
+/* Navegación */
+nav a {
+color: var(--text-color);
+margin: 0 1rem;
+text-decoration: none;
+position: relative;
+}
+/* Hover de los links */
+nav a:hover {
+color: var(--hover-accent);
+}
+/* Línea inferior animada */
+nav a::after {
+content: '';
+position: absolute;
+left: 0;
+bottom: -4px;
+width: 0%;
+height: 2px;
+background-color: var(--accent);
+transition: width 0.3s ease-in-out;
+}
+nav a:hover::after {
+width: 100%;
+}
+
+/* Buscador */
+.search-container {
+position: relative;
+font-family: 'Roboto2', sans-serif;
+}
+.search-container input {
+padding: 0.5rem 1rem;
+border-radius: 20px;
+border: none;
+background-color: var(--card-bg);
+color: var(--text-color);
+}
+.search-container input:focus {
+outline: 2px solid var(--accent);
+}
+
+/* =========================================================
+HERO (sección de bienvenida con fondo degradado)
+========================================================= */
+.hero {
+text-align: center;
+padding: 4rem 2rem;
+background: linear-gradient(to right, #1e293b, #0f172a);
+position: relative;
+font-family: 'Roboto1', sans-serif;
+}
+/* Círculo decorativo */
+.hero::after {
+content: '';
+position: absolute;
+top: 10%;
+left: 50%;
+width: 200px;
+height: 200px;
+background: rgba(59, 130, 246, 0.1);
+border-radius: 50%;
+transform: translateX(-50%);
+z-index: 0;
+}
+.hero h1 {
+font-size: 2rem;
+position: relative;
+z-index: 1;
+}
+.hero p {
+position: relative;
+z-index: 1;
+font-size: 1rem;
+}
+
+/* =========================================================
+PRODUCTOS (tarjetas en grid en index.html)
+========================================================= */
+.products {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 2rem;
+padding: 2rem;
+font-family: 'Roboto2', sans-serif;
+}
+.product {
+background-color: var(--card-bg);
+padding: 1.5rem;
+border-radius: 10px;
+position: relative;
+transition: transform 0.3s ease-in-out;
+}
+/* Animación hover */
+.product:hover {
+transform: translateY(-5px);
+}
+/* Fondo decorativo detrás de cada card */
+.product::before {
+content: '';
+position: absolute;
+top: -10%;
+left: -10%;
+width: 120%;
+height: 120%;
+background: rgba(59, 130, 246, 0.05);
+transform: rotate(5deg);
+z-index: 0;
+border-radius: 10px;
+}
+.product h2,
+.product p {
+position: relative;
+z-index: 1;
+}
+.product img {
+width: 100%;
+height: auto;
+border-radius: 10px;
+margin-top: 1rem;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+transition: transform 0.3s ease-in-out;
+}
+
+/* =========================================================
+FOOTER (pie de página con badge fijo)
+========================================================= */
+footer {
+background-color: var(--secondary-bg);
+text-align: center;
+padding: 1rem 2rem;
+font-size: 0.9rem;
+position: static;
+}
+/* Badge flotante 🛒 en esquina inferior derecha */
+footer::after {
+content: '🛒';
+position: fixed;
+bottom: 10px;
+right: 10px;
+background-color: var(--accent);
+color: white;
+border-radius: 50%;
+padding: 0.5rem;
+font-size: 1.2rem;
+z-index: 20;
+}
+
+/* =========================================================
+RESPONSIVE (pantallas menores a 768px)
+========================================================= */
+@media (max-width: 768px) {
+header {
+flex-direction: row;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 1rem;
+}
+nav {
+flex-direction: row;
+flex-wrap: wrap;
+}
+nav a {
+margin: 0.5rem;
+}
+.search-container {
+width: 100%;
+margin-top: 1rem;
+}
+.search-container input {
+width: 50%;
+padding: 0.5rem;
+font-size: 1rem;
+}
+}

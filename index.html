@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- ===========================================
+    METADATOS Y ENLACES A ESTILOS/FUENTES
+    =========================================== -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tienda Electrónica King</title>
+
+<!-- CSS base y fuentes -->
+<link rel="stylesheet" href="estilos.css" />
+<link rel="stylesheet" href="fuentes.css" />
+<link rel="icon" href="imagenes/ChatGPT Image 22 jul 2025, 11_49_40 p.m..png" type="image/x-icon" />
+</head>
+<body>
+
+<!-- ===========================================
+    HEADER (logo, navegación y buscador)
+    =========================================== -->
+<header>
+<!-- Logo -->
+<div class="logo">Tienda de King</div>
+
+<!-- Menú de navegación principal -->
+<nav aria-label="Navegación principal">
+    <a href="index.html">Inicio</a>
+    <a href="productos.html">Productos</a>
+    <a href="contactos.html">Contacto</a>
+</nav>
+
+<!-- Buscador global -->
+<div class="search-container">
+    <input type="text" placeholder="Buscar productos" aria-label="Buscar productos" />
+</div>
+</header>
+
+<!-- ===========================================
+                CONTENIDO PRINCIPAL
+    =========================================== -->
+<main>
+<!-- Sección (bienvenida) -->
+<section class="hero" aria-labelledby="titulo-hero">
+    <h1 id="titulo-hero">Bienvenido a la Tienda de King</h1>
+    <p>Todo lo que necesitas en electrónica, al mejor precio y seguridad</p>
+</section>
+
+<!-- Sección DESTACADOS / productos -->
+<section class="products" aria-label="Productos destacados">
+    <!-- Tarjeta 1: Smartphone -->
+    <article class="product" aria-labelledby="prod-smartphone-titulo">
+    <h2 id="prod-smartphone-titulo">Smartphone</h2>
+    <p>Alta gama, pantalla OLED, cámara 108MP.</p>
+    <img
+        src="imagenes/smartfon-apple-iphone-xr-64gb-61-liquid-retina-hd-czarny-klasa-a.webp"
+        alt="Smartphone de alta gama con pantalla OLED"
+        loading="lazy"
+    />
+    </article>
+
+    <!-- Tarjeta 2: Laptop -->
+    <article class="product" aria-labelledby="prod-laptop-titulo">
+    <h2 id="prod-laptop-titulo">Laptop</h2>
+    <p>Rendimiento extremo con procesador Intel i9.</p>
+    <img
+        src="imagenes/laptop-mockup-design-0410-5709158.webp"
+        alt="Laptop con procesador Intel i9 de alto rendimiento"
+        loading="lazy"
+    />
+    </article>
+
+    <!-- Tarjeta 3: Tablet -->
+    <article class="product" aria-labelledby="prod-tablet-titulo">
+    <h2 id="prod-tablet-titulo">Tablet</h2>
+    <p>Diseño compacto con gran rendimiento.</p>
+    <img
+        src="imagenes/HD-wallpaper-gadget-tablet-thumbnail.webp"
+        alt="Tablet compacta y potente"
+        loading="lazy"
+    />
+    </article>
+
+    <!-- Tarjeta 4: Apple Watch -->
+    <article class="product" aria-labelledby="prod-watch-titulo">
+    <h2 id="prod-watch-titulo">Apple Watch</h2>
+    <p>Los últimos modelos que ha lanzado la compañía.</p>
+    <img
+        src="imagenes/mint-green-color-iphone-apple-watch-horizontal-frame-mint-green-color-iphone-apple-watch-226959658.webp"
+        alt="Apple Watch de última generación"
+        loading="lazy"
+    />
+    </article>
+</section>
+</main>
+
+<!-- ===========================================
+                    FOOTER
+    =========================================== -->
+<footer>
+&copy; 2025 Tienda de King. Todos los derechos reservados.
+</footer>
+
+</body>
+</html>
+

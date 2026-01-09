@@ -1,0 +1,204 @@
+/* =========================================================
+PALETA DE COLORES (hereda de estilos.css)
+========================================================= */
+:root {
+--main-bg: #0f172a;
+--secondary-bg: #1e293b;
+--card-bg: #334155;
+--accent: #3b82f6;
+--hover-accent: #60a5fa;
+--text-color: #f1f5f9;
+--muted: #94a3b8;
+--border: #475569;
+}
+
+/* =========================================================
+BASE GENERAL
+========================================================= */
+main { padding-bottom: 2rem; }
+
+/* =========================================================
+HERO (encabezado de la página de contacto)
+========================================================= */
+.hero {
+text-align: center;
+padding: 3rem 1.5rem;
+background: linear-gradient(to right, var(--secondary-bg), var(--main-bg));
+position: relative;
+}
+.hero::after {
+content: '👑';
+position: absolute;
+top: 10%;
+left: 50%;
+width: 220px;
+height: 220px;
+background: rgba(59,130,246,0.1);
+border-radius: 50%;
+transform: translateX(-50%);
+}
+.hero h1 { position: relative; z-index: 1; }
+.hero p  { position: relative; z-index: 1; color: var(--muted); }
+
+/* =========================================================
+GRID PRINCIPAL (formulario + info lateral)
+========================================================= */
+.contact-grid {
+max-width: 1200px;
+margin: 1.5rem auto;
+padding: 0 1rem;
+display: grid;
+grid-template-columns: 2fr 1fr;
+gap: 1rem;
+}
+/* Responsive */
+@media (max-width: 900px) {
+.contact-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+TARJETAS BASE (para formulario e info lateral)
+========================================================= */
+.card {
+background: var(--card-bg);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 1rem;
+}
+
+/* =========================================================
+FORMULARIO DE CONTACTO
+========================================================= */
+.contact-form h2,
+.contact-info h2 {
+color: var(--hover-accent);
+margin-bottom: .5rem;
+}
+
+.form { display: grid; gap: .85rem; }
+.form__row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: .85rem;
+}
+/* Responsive */
+@media (max-width: 700px) {
+.form__row { grid-template-columns: 1fr; }
+}
+
+.form__field { display: grid; gap: .35rem; }
+.form__field label { color: var(--muted); font-size: .95rem; }
+
+/* Campos de entrada */
+.form__field input,
+.form__field select,
+.form__field textarea {
+background: var(--secondary-bg);
+color: var(--text-color);
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: .7rem .85rem;
+}
+.form__field input::placeholder,
+.form__field textarea::placeholder { color: var(--muted); }
+.form__field input:focus,
+.form__field select:focus,
+.form__field textarea:focus {
+outline: 2px solid var(--accent);
+border-color: transparent;
+}
+
+/* Botones del formulario */
+.form__actions {
+display: flex;
+gap: .6rem;
+flex-wrap: wrap;
+margin-top: .3rem;
+}
+.btn-primary {
+background: var(--accent);
+border: 1px solid var(--accent);
+color: #fff;
+padding: .7rem 1rem;
+border-radius: 10px;
+cursor: pointer;
+}
+.btn-primary:hover {
+background: var(--hover-accent);
+border-color: var(--hover-accent);
+}
+.btn-ghost {
+background: transparent;
+border: 1px solid var(--border);
+color: var(--text-color);
+padding: .7rem 1rem;
+border-radius: 10px;
+cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--hover-accent); color: var(--hover-accent); }
+
+/* Texto legal debajo del form */
+.legal {
+color: var(--muted);
+font-size: .9rem;
+margin-top: .3rem;
+}
+
+/* =========================================================
+INFORMACIÓN DE CONTACTO (columna lateral)
+========================================================= */
+.contact-list {
+list-style: none;
+display: grid;
+gap: .5rem;
+margin-bottom: 1rem;
+}
+.contact-list a { color: var(--hover-accent); }
+.contact-list a:hover { color: var(--accent); }
+
+/* Mapa embebido */
+.mapa {
+border: 1px solid var(--border);
+border-radius: 10px;
+overflow: hidden;
+background: #0b1220;
+}
+.mapa iframe {
+width: 100%;
+height: 240px;
+border: 0;
+}
+
+/* Badges de garantía/soporte */
+.badges {
+display: flex;
+gap: .5rem;
+flex-wrap: wrap;
+margin-top: .7rem;
+}
+.badge {
+border: 1px solid var(--border);
+border-radius: 999px;
+padding: .2rem .6rem;
+font-size: .8rem;
+color: var(--text-color);
+}
+.badge.ok    { border-color: #22c55e; color: #22c55e; }
+.badge.warn  { border-color: #f59e0b; color: #f59e0b; }
+.badge.accent{ border-color: var(--accent); color: var(--hover-accent); }
+
+/* =========================================================
+SECCIÓN FAQ (preguntas frecuentes)
+========================================================= */
+.faq { margin-top: 1rem; }
+.faq h2 { margin-bottom: .5rem; color: var(--hover-accent); }
+.faq details {
+background: var(--secondary-bg);
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: .6rem .8rem;
+margin-top: .5rem;
+}
+.faq summary { cursor: pointer; }
+.faq p { color: var(--muted); margin-top: .35rem; }
+
